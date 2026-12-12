@@ -161,6 +161,23 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rare,.si.rare b{color:#6a2a9a}.si.rare{border-color:rgb(106 42 154 / .5);background:rgb(160 110 200 / .12)}
 .rtag{font-style:normal;font-size:.7em;padding:0 4px;border-radius:3px;background:#6a2a9a;color:#fff;vertical-align:middle}
 .lk{color:#9b1c1c}
+.mine{display:flex;flex-direction:column;gap:8px}
+.mst{font-size:.85em;color:#5a4632}.mst b{color:#5a1f22}
+.mar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mar button{font:inherit;font-size:.82em;padding:6px;border:1.5px solid rgb(91 70 50 / .45);border-radius:8px;background:rgb(255 248 230 / .4);color:#3b2516;cursor:pointer;line-height:1.3}
+.mar button b{display:block}.mar button small{color:#7a5a32;font-size:.85em}
+.mar button[aria-pressed="true"]{border-color:#7a0c0c;background:rgb(122 12 12 / .1);box-shadow:inset 0 0 0 1px #7a0c0c}
+.mar button:disabled{opacity:.6;cursor:default}
+.mgb{height:14px;border:1.5px solid #5b4632;border-radius:4px;background:rgb(59 37 22 / .15);overflow:hidden}
+.mgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6b5238,#d9a514)}
+.mbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbt .fres{grid-column:1/-1}
+.mbt button{font:inherit;min-height:44px;border-radius:8px;border:1.5px solid #8a6410;background:linear-gradient(#f3d250,#d9a514);color:#3b2516;cursor:pointer}
+.mbt button.ghost{background:rgb(255 248 230 / .5);border-color:#8a6a3a}
+.mbt button:disabled{opacity:.55;cursor:default}
+.shback{font:inherit;align-self:center;min-height:40px;padding:4px 26px;border-radius:8px;border:1.5px solid #5a1f22;background:#5a1f22;color:#f3e6c8;cursor:pointer}
+.mbt button small{font-size:.75em}
+.mhelp{font-size:.72em;color:#7a5a32}
+.dbf{display:inline-block;margin:3px 2px 0;padding:0 5px;border-radius:4px;background:#7a0c0c;color:#fff3e0;font-size:.72em}
 .clu{border:1.5px solid rgb(91 70 50 / .4);border-radius:6px;padding:4px 8px 6px;background:rgb(255 248 230 / .35);text-align:start;margin-top:.2em}
 .sk-none{font-size:.8em;color:rgb(91 70 50 / .6);font-style:italic;padding-top:4px}
 .devx{margin-top:.6em}.devx button{font:inherit;font-size:.8em;padding:4px 10px;border:1px dashed #8a6a3a;border-radius:6px;background:transparent;color:#7a5a32;cursor:pointer}
@@ -460,7 +477,7 @@ const STORY=[
   {t:'몸이 성치 않다며 정중히 거절한다.',hint:'결투하지 않는다',
    text:['몸이 성치 않다며 고개를 숙이자\n전사가 아쉽다는 듯 혀를 찼다.']},
  ]},
- {text:'전사가 검을 거두며\n투박하게 조언을 건넸다.\n\n전사: "힘만 믿고 휘두르면 금방 지친다.\n기운을 한 점에 모아서 내리찍어 봐.\n이렇게 말이지."',eff:{skill:'smash'},gain:'신규 스킬 습득 · 강타 (마나 10 · 추가 물리 피해 20)'},
+ {text:'전사가 검을 거두며\n투박하게 조언을 건넸다.\n\n전사: "힘만 믿고 휘두르면 금방 지친다.\n기운을 한 점에 모아서 내리찍어 봐.\n이렇게 말이지."',eff:{skill:'smash'},gain:'신규 스킬 습득 · 강타 (마나 10 · 추가 물리 피해 7)'},
  '전사와 헤어져 빈 테이블에 앉자\n쟁반을 든 귀여운 종업원이 다가왔다.\n\n북쪽 성황국으로 가는 길을 묻자\n종업원은 화들짝 놀라며\n양손을 내저었다.\n\n종업원: "어머, 손님!\n북쪽 성황국이라니요,\n거긴 절대 가시면 안 돼요!"',
  {text:'주변 눈치를 살피던 종업원이\n목소리를 낮춰 호들갑스럽게 속삭였다.\n\n종업원: "요즘 성황국에서\n‘‹이단을 퇴치한다›’는 명목으로\n지나가는 여행자들까지\n마구 잡아들이고 있대요.\n\n재판도 없이 화형장에 세운다는\n소문까지 돌고 있으니 엄청 위험해요!\n제발 다른 곳으로 가세요!"',eff:{clue:'inquisition'},gain:'단서 획득 · 북쪽 성황국의 삼엄한 이단 심문과 검문'},
  '종업원의 경고를 뒤로하고\n카운터로 다가가 주인장에게 말을 걸었다.\n주인장이 걸레로 잔을 닦으며\n무뚝뚝하게 대꾸했다.\n\n주인장: "필요한 물건이 있나?\n돈만 있다면 음식이나 술을 내주지.\n일거리가 필요하다면\n마침 딱 맞는 게 하나 있긴 하다만."',
@@ -493,9 +510,42 @@ const STORY=[
  '소란이 잦아든 뒤\n골목 끝자락에서 풀무질 소리와 함께\n벌건 화롯불이 뿜어져 나오는\n대장간에 도착했다.\n\n그곳에는 땀과 그을음으로 범벅이 된\n한쪽 눈에 안대를 한 백발의 노장이\n거대한 망치를 모루 위에\n내려놓고 있었다.\n\n[삽화:대장간의 노장 장인]그가 굵은 힘줄이 돋은 팔로 땀을 훔치며\n나를 힐끗 쳐다보았다.',
  '대장장이 바르토: "어이, 낯선 애송이.\n아침부터 밖이 시끄럽더니\n네 녀석이었군.\n주인장 영감탱이가 보냈나?\n탄광으로 가려면 무기가 필요할 게다."\n\n그가 모루 옆의 장비들을\n턱짓으로 가리켰다.\n\n바르토: "돈이 있다면 쓸 만한 걸 챙겨 가라.\n탄광 쥐새끼들과 들개 가죽을 뚫으려면\n최소한 날은 서 있어야지."',
  {shop:['무딘 철단검','징 박힌 가죽 갑옷','숫돌','어둠의 단검'],title:'바르토의 대장간',forge:true},
- {text:'장비를 둘러본 뒤\n바르토가 모루를 툭툭 두드리며\n무심한 듯 말을 덧붙였다.\n\n바르토: "그리고 마침 탄광에 들어갈 거라면\n부탁 하나만 들어주지.\n내 모루에 쓸 만한 철 3개만 구해 와라.\n석탄을 캐다 보면\n광맥 틈에 섞여 있을 거다.\n\n가져다주면 네 그 낡아빠진 무기를\n내 손으로 직접 벼려 강화해 주마.\n이 늙은이 솜씨를 공짜로 볼 기회는\n흔치 않으니 잘 생각해 봐."',eff:{quest:'iron'},gain:'퀘스트 수주 · 노장의 모루 (철 0/3 · 보상: 보유 무기 1단계 강화)'},
- '바르토: "탄광 깊은 곳에는\n햇빛을 보지 못한 놈들이 득실거려.\n소매치기나 잡는 잔재주로는\n뼈도 못 추릴 테니\n단단히 준비해라."',
+ {text:'장비를 둘러본 뒤\n바르토가 모루를 툭툭 두드리며\n무심한 듯 말을 덧붙였다.\n\n바르토: "그리고 마침 탄광에 들어갈 거라면\n부탁 하나만 들어주지.\n내 모루에 쓸 만한 철 3개만 구해 와라.\n석탄을 캐다 보면\n광맥 틈에 섞여 있을 거다.\n\n가져다주면 네 그 낡아빠진 무기를\n내 손으로 직접 벼려 강화해 주마.\n이 늙은이 솜씨를 공짜로 볼 기회는\n흔치 않으니 잘 생각해 봐."',eff:{quest:'iron',give:'녹슨 곡괭이'},gain:'퀘스트 수주 · 노장의 모루 (철 0/3 · 보상: 보유 무기 1단계 강화) · 「녹슨 곡괭이」 받음 (내구도 10)'},
+ '바르토: "탄광 깊은 곳에는\n햇빛을 보지 못한 놈들이 득실거려.\n소매치기나 잡는 잔재주로는\n뼈도 못 추릴 테니\n단단히 준비해라."', {chapter:'버려진 흑암 탄광'},
+ '마을 외곽의 가파른 바위산을 오르자\n낡은 목재 지지대와 녹슨 궤도가 뒤엉킨\n흑암 탄광의 입구가\n입을 벌리고 있었다.\n\n어둡고 축축한 갱도 안쪽에서\n서늘한 바람과 함께\n매캐한 유황 냄새,\n그리고 [흔들림]기괴한 ‹긁는 소리›가\n흘러나왔다.',
+ '[삽화:흑암 탄광 내부]갱도 깊숙이 들어서자\n어둠 속에 점점이 박힌 석탄 광맥과\n철광석 무더기가 보였다.\n\n하지만 채굴을 하려면\n갱도 곳곳을 지키는 녀석들을\n뚫어야 한다.',
+ {mine:true,title:'흑암 탄광'},
+ {cond:()=>G.mine?.left,text:'더는 버틸 수 없었다.\n\n곡괭이를 움켜쥔 채\n갱도 입구로 내달리던 순간\n[흔들림]다급히 짚은 무른 암벽이\n‹와르르› 무너져 내렸다.\n\n먼지 구덩이 너머로 드러난 것은\n광맥이 아니었다.\n[느리게]겹겹이 쌓인 백골 시신들이었다.\n\n시신들은 하나같이\n사슬에 묶인 채 말라비틀어져 있었고\n그 목에는 성황국의\n‹이단 심문용 낙인 쇠목걸이›가\n채워져 있었다.'},
+ {cond:()=>G.mine?.done,text:'[흔들림]열 번째 곡괭이질 끝에\n무른 암벽이 ‹와르르› 무너져 내렸다.\n\n먼지 구덩이 너머로 드러난 것은\n광맥이 아니었다.\n[느리게]겹겹이 쌓인 백골 시신들이었다.\n\n시신들은 하나같이\n사슬에 묶인 채 말라비틀어져 있었고\n그 목에는 성황국의\n‹이단 심문용 낙인 쇠목걸이›가\n채워져 있었다.'},
+ {cond:()=>G.mine?.done||G.mine?.left,text:'백골의 품속에서\n검게 그을린 성황국 교단의 서신 한 통을\n발견했다.\n봉랍에는 북쪽 성황국 최고 사제,\n‹대주교›의 인장이 선명하게 찍혀 있었다.\n\n편지에는 짧은 지시만이 적혀 있었다.\n\n[느리게]"이단으로 몰아 잡아들인\n변경의 잡범들은 처형하지 말고\n흑암 탄광 깊은 곳으로 보내라.\n신들의 다음 유희가 시작되기 전까지\n심판의 제단과 병기를 벼릴\n흑철과 석탄이 부족하다."'},
+ {cond:()=>G.mine?.done||G.mine?.left,text:'등줄기에 서늘한 한기가 스쳤다.\n\n요정들의 속삭임과\n여관 종업원의 호들갑이\n하나의 퍼즐처럼 맞춰졌다.\n\n성황국이 사람들을 마구 잡아들이던\n‘이단 심문’은\n신앙을 지키기 위한 것이 아니었다.\n\n신의 도박판 심판 노릇을 하는 대주교가\n신들에게 바칠 전쟁 무기와 제물을\n조달하기 위해\n멀쩡한 사람들을 이단으로 몰아\n이 지옥 같은 탄광에 가두고\n‹갈아 넣은› 것이었다.\n\n대장간으로 돌아가\n바르토에게 이 서신에 대해 물어보자.',eff:{clue:'letter'},gain:'핵심 단서 획득 · 대주교의 인장이 찍힌 비밀 지령서'},
+ {stats:true}, {chapter:'대장간 귀환과 다음 여정'},
+ {text:'탄광에서의 긴 사투와 채굴을 마치고\n땀과 석탄 가루로 뒤덮인 채\n다시 마을 대장간으로 돌아왔다.\n\n모루 앞에서 벌건 불꽃을 튀기며\n망치질을 하던 늙은 대장장이 바르토가\n나를 힐끗 바라보았다.',eff:{flag:'s7short'}},
+ {cond:()=>G.flags?.s7short,text:'바르토가 모루 위에 망치를 툭 내려놓고\n내가 가져온 배낭을 들여다보며\n혀를 찼다.\n\n바르토: "이런 애송이 녀석,\n광산 냄새만 잔뜩 묻혀 왔군.\n내가 말한 철 3개도,\n주인장 영감이 부탁한 석탄 5개도\n다 못 채웠잖아.\n그 녹슨 뼈다귀 같은 장비로\n들개 이빨이라도 쑤시려다 왔나?"'},
+ {cond:()=>G.flags?.s7short,text:'그가 한숨을 쉬며\n벽에 걸린 낡은 광산 곡괭이를\n다시 내 손에 쥐여 주었다.\n\n바르토: "목숨이 붙어 있을 때\n얼른 다시 들어가라.\n이번엔 갱도 구석구석을 제대로 뒤져서\n필요한 걸 다 캐 오라고.\n석탄 5개, 철 3개다. 알겠나?"',eff:{give:'녹슨 곡괭이'},gain:'「녹슨 곡괭이」 받음'},
+ {cond:()=>G.flags?.s7short,id:'s7go',q:'어떻게 하겠는가.',choices:[
+  {t:'탄광으로 다시 향한다.',hint:'곡괭이를 챙겨 버려진 흑암 탄광으로 다시 들어간다',text:['곡괭이를 어깨에 메고\n다시 바위산을 올랐다.']},
+  {t:'마을 주점에 들렀다 가기.',hint:'여관 1층에서 정비한 뒤 탄광으로',text:['탄광으로 가기 전\n‘검은 진흙 쉼터’에 들러\n숨을 돌렸다.']},
+ ]},
+ {cond:()=>G.flags?.s7short,when:['s7go',1],shop:['빵','맥주'],title:'검은 진흙 쉼터 · 주점',inn:30},
+ {cond:()=>G.flags?.s7short,mine:true,key:'mine2',quota:true,title:'흑암 탄광 · 재진입'},
+ {cond:()=>G.flags?.s7short,text:'마침내 필요한 만큼 캐낸 광석을 짊어지고\n다시 대장간 문을 열었다.'},
+ '바르토가 내 배낭에서\n묵직한 철광석 3개와\n검은 석탄 덩어리들을 꺼내 보더니\n안대 너머 눈빛에\n만족스러운 기색을 띠었다.\n\n바르토: "허, 제법이군.\n이 험한 탄광에서\n흙 속에 묻힌 진국을 제대로 캐 왔어.\n약속은 약속이지.\n네 무기 이리 내놔라."',
+ {text:'바르토는 화로에 불을 지피고\n내 무기를 시뻘겋게 달구어\n모루 위에서 단단히 두들겼다.\n\n[흔들림]망치질 소리가 대장간을 울린 끝에\n날카로운 광택을 뿜는 검이\n내 손에 쥐어졌다.',eff:{iron:-3,upWeapon:1,questDone:'iron'},gain:'퀘스트 완료 · 노장의 모루 · 무기 1단계 강화 (물리 공격력 +4)'},
+ {cond:()=>G.clues?.includes('letter'),text:'무기를 건네받은 뒤\n탄광 무너진 벽 틈 백골더미에서 수습한\n대주교의 인장이 찍힌\n비밀 지령서를 꺼내 보여 주었다.\n\n바르토의 표정이 순식간에 굳어졌다.\n\n바르토: "...이건 성황국의 대주교 문양이잖아?\n‘이단자들을 탄광으로 보내\n신들의 병기를 벼릴 자원을 조달하라’고...?\n[흔들림]빌어먹을, 소문이 진짜였군."'},
+ {cond:()=>G.clues?.includes('letter'),text:'바르토가 굳은 목소리로\n나지막이 읊조렸다.\n\n바르토: "신들이 벌이는 전쟁 놀음의\n심판이라는 자가...\n멀쩡한 변경 백성들을 이단으로 몰아\n탄광의 노예로 갈아 넣고 있었던 거야.\n\n애송이, 이 지령서의 진실을 캐려면\n‹북쪽 성황국 국경령›으로 가야 한다.\n하지만 거긴 이미 광신도들과\n이단 심문관들이 길목을 틀어쥐고 있어."'},
+ {text:'대장간을 나와\n주막 ‘검은 진흙 쉼터’로 돌아갔다.\n\n카운터에서 걸레질을 하던 주인장이\n나를 보고 눈을 크게 떴다.\n\n주인장: "오오, 진짜로 석탄을 다 구해 왔구먼!\n덕분에 이번 겨울 난방은 걱정 없겠어.\n자, 약속한 보상이다!"',eff:{coal:-5,gold:200,questDone:'coal'},gain:'퀘스트 완료 · 탄광의 석탄 조달 · 골드 +200'},
+ '주인장이 동전 주머니를 건네며\n덧붙였다.\n\n주인장: "그나저나 대장간 바르토 녀석한테\n얘기 들었네.\n북쪽 성황국 국경으로 갈 생각이라며?\n\n마침 내일 새벽,\n성황국 국경 요새로 향하는\n밀수꾼 마차가\n마을 뒤편 숲길을 지나갈 걸세.\n\n통행증이 없다면\n그 마차에 몰래 숨어드는 게\n유일한 방법일 거야."',
+ {hub:true,key:'hub7',q:'다음 행동을 고르자.',opts:[
+  {t:'마침내 모은 자금으로 주점 상점에서 보급품을 든든히 챙긴다.',hint:'빵, 맥주 등 구매',go:'inn'},
+  {t:'오늘 밤 여관에서 푹 쉰 뒤, 새벽 밀수꾼 마차를 타러 나선다.',hint:'다음 챕터 · 성황국 국경 요새로 이동',go:'leave'},
+  {t:'강화하거나 무기를 사기 위해 다시 대장간으로 향한다.',hint:'대장간 이동',go:'smith'},
+ ],views:{inn:{shop:['빵','맥주'],title:'검은 진흙 쉼터 · 주점'},smith:{shop:['무딘 철단검','징 박힌 가죽 갑옷','숫돌','어둠의 단검'],title:'바르토의 대장간',forge:true,gems:true}}},
+ {text:'그날 밤, 여관 방에서\n오랜만에 깊은 잠에 빠졌다.\n\n새벽 안개가 채 걷히기도 전\n마을 뒤편 숲길로 나섰다.\n\n멀리서 덜컹거리는\n밀수꾼 마차의 바퀴 소리가 들려왔다.',eff:{full:1},gain:'체력·마나 모두 회복 · 다음 챕터: 성황국 국경 요새'},
+ {stats:true},
 ];
+
+
 
 
 
@@ -510,6 +560,8 @@ const bonusText=b=>Object.entries(b||{}).map(([k,v])=>`${NAMES[k]} +${v}${k==='c
 const FORGE={weapon:{add:4,iron:3},armor:{add:2,iron:2},gold:20};
 const forgeCost=(slot,L)=>{const w=slot==='right';return{iron:(w?FORGE.weapon.iron:FORGE.armor.iron)**L,gold:FORGE.gold*2**L,add:w?FORGE.weapon.add:FORGE.armor.add,stat:w?'물리 공격력':'물리 방어력'}};
 /* 평판: -100 ~ +100 */
+/* 그 순간의 상태를 기록해 두는 표시 (뒤에 오는 페이지의 조건으로 쓴다) */
+const FLAG_FN={s7short:()=>!((G.mat?.coal||0)>=5&&(G.mat?.iron||0)>=3)};
 const repRank=r=>r<=-60?'악명 높음':r<=-20?'수상한 자':r<20?'이름 없는 자':r<60?'믿을 만한 자':'존경받는 자';
 const DERIVED=[ // [이름, 계산식, 단위, 설명]
  ['최대 체력', p=>p.hp+p.str*2, '', '체력 + 힘×2'],
@@ -547,6 +599,11 @@ const ITEMS={
  '무딘 철단검':{slot:'right',icon:'dagger',desc:'날이 무딘 싸구려 철단검',bonus:{patk:5,crit:3},price:40},
  '징 박힌 가죽 갑옷':{slot:'chest',icon:'armor',desc:'쇠징을 박아 덧댄 가죽 갑옷',bonus:{pdef:4,hp:15},price:60},
  '숫돌':{slot:null,icon:'whet',desc:'사용하면 다음 3번의 전투 동안 물리 공격력 +3',use:{whet:3},price:15},
+ '녹슨 곡괭이':{slot:null,icon:'pick',desc:'바르토가 내준 낡은 곡괭이 · 탄광에서 채굴할 때 쓴다'},
+ /* 희귀 원석: 채굴 대성공 때 하나. 바르토에게 가져가면 보상 (다음 장면에서 연결) */
+ '미스릴':{slot:null,icon:'mithril',desc:'푸르스름하게 빛나는 희귀 원석 · 바르토에게 가져가 보자',rare:true},
+ '오팔':{slot:null,icon:'opal',desc:'무지갯빛이 일렁이는 희귀 원석 · 바르토에게 가져가 보자',rare:true},
+ '다이아몬드':{slot:null,icon:'diamond',desc:'어둠 속에서도 반짝이는 희귀 원석 · 바르토에게 가져가 보자',rare:true},
  '어둠의 단검':{slot:'right',icon:'dark',desc:'빛을 빨아들이는 검은 칼날',bonus:{patk:20,crit:5},price:400,rare:true,lock:'iron'},
 };
 const SLOTS={head:'머리',right:'오른손',chest:'가슴',left:'왼손',feet:'발'};
@@ -567,9 +624,25 @@ const ENEMIES={
 /* 전사: 들개의 1.5배 (체력·공격력·방어력). spar = 결투라서 져도 죽지 않는다 (lose 결과로 이어짐) */
 ENEMIES.warrior={name:'흉터투성이 전사',lv:5,img:'portraits/warrior.jpg',def:5,eva:10,spd:16,hit:'의 양손검에 맞아',spar:true,
  scale:p=>{const d=ENEMIES.dog.scale(p);return{hp:Math.round(d.hp*1.5),atk:Math.round(d.atk*1.5)}}};
+/* ══ 탄광 ══ time: 한 번 채굴하는 시간(ms), great/ok: 대성공·성공 확률(%) (나머지는 실패 → 기습 전투)
+   탄광 몬스터는 들개 공식을 최대 체력 기준으로 쓰되, 그대로면 너무 세서 hpK·atkK로 줄인다 */
+const MINE={time:10000,great:5,ok:65,digs:10,hpK:0.45,atkK:0.3,
+ area:{right:{name:'어두운 우측 선로',hint:'궤도 쥐가 자주 나온다',w:{rat:60,lurker:20,spider:20}},
+       deep:{name:'유황 냄새 나는 깊은 갱도',hint:'탄화귀가 자주 나온다',w:{rat:20,lurker:60,spider:20}}},
+ gems:['미스릴','오팔','다이아몬드']};
+const mineRef=(p,mult)=>({hp:Math.round((DERIVED[2][1](p)-3)*3.4*mult*MINE.hpK),atk:Math.round(DERIVED[3][1](p)+p.maxHp*0.6/2.6*mult*MINE.atkK)});
+/* 궤도 쥐: 들개의 1.3배 · 두 마리 / 탄화귀: 쥐의 1.2배 · 방어력이 아주 높다 / 가스 거미: 쥐의 1.3배 · 죽을 때 폭발 */
+ENEMIES.rat={name:'궤도 쥐',lv:4,img:'portraits/rat.jpg',count:2,def:4,eva:10,spd:17,hit:'에게 물려',passive:['bleed'],reward:{exp:10,gold:[20,30]},scale:p=>mineRef(p,1.3)};
+ENEMIES.lurker={name:'탄화귀',lv:5,img:'portraits/lurker.jpg',def:0,eva:5,spd:12,hit:'의 석탄 주먹에 맞아',passive:['burn','hard'],reward:{exp:14,gold:[30,35]},
+ scale:p=>{const a=DERIVED[2][1](p),d=Math.round(a*0.5);return{def:d,hp:Math.round((a-d)*3.4*1.56*MINE.hpK),atk:mineRef(p,1.56).atk}}};
+ENEMIES.spider={name:'가스 거미',lv:5,img:'portraits/spider.jpg',def:4,eva:15,spd:18,hit:'의 독니에 물려',passive:['blast'],reward:{exp:14,gold:[30,35]},scale:p=>mineRef(p,1.69)};
 /* 적의 패시브 스킬: 적 정보창(초상화에 마우스를 올리거나 누르면)에 이름과 설명이 보인다 */
 const FOE_SKILLS={
  cunning:{name:'영악함',desc:'공격이 적중할 때마다 민첩 +2 (회피율 +2%, 행동 속도 +2). 전투마다 2번까지'},
+ bleed:{name:'출혈',desc:'물리면 20% 확률로 출혈 · 3턴 동안 턴마다 5 피해',chance:20,dmg:5,turns:3},
+ burn:{name:'화상',desc:'맞을 때마다 화상 · 2턴 동안 턴마다 3 피해',dmg:3,turns:2},
+ hard:{name:'석탄 갑각',desc:'물리 방어력이 아주 높다 · 강타처럼 추가 피해를 주는 기술이 잘 통한다'},
+ blast:{name:'가스 폭발',desc:'쓰러질 때 배가 터지며 폭발 · 10 피해'},
 };
 /* 단서: 이야기 속에서 얻는 정보. 능력치 화면 맨 아래에 모인다 */
 const QUESTS={
@@ -577,6 +650,7 @@ const QUESTS={
  iron:{name:'노장의 모루',desc:'탄광에서 철 3개를 구해 바르토에게 가져가기 · 보상: 보유 무기 1단계 강화 (물리 공격력 +4)',goal:3,mat:'iron'},
 };
 const CLUES={
+ letter:{name:'대주교의 비밀 지령서',desc:'이단으로 몬 변경의 잡범들을 흑암 탄광에 가두고, 신들의 다음 유희에 쓸 제단과 병기를 벼릴 흑철과 석탄을 캐게 하라는 대주교의 지시.'},
  inquisition:{name:'성황국의 이단 심문',desc:'이단 퇴치를 명목으로 여행자까지 잡아들이고, 재판 없이 화형장에 세운다는 소문. 검문이 삼엄하다.'},
  archbishop:{name:'북쪽 성황국의 대주교',desc:'신들의 도박판을 심판하는 자. 신의 눈을 빌려 쓴다고 한다.'},
 };
@@ -593,7 +667,7 @@ let sTab='stat',cxSel=null;
 const CODEX_SIZE=20;   // 도감 칸 수 (아이템이 더 많아지면 저절로 늘어난다)
 let CODEX=new Set();try{CODEX=new Set(JSON.parse(localStorage.getItem('codex')||'[]'))}catch(e){}
 function register(name){if(!ITEMS[name]||CODEX.has(name))return;CODEX.add(name);try{localStorage.setItem('codex',JSON.stringify([...CODEX]))}catch(e){}}
-function resetGrowth(){G={level:1,exp:0,gold:START_GOLD,points:0,skills:[],clues:[],quests:[],seen:{},fb:null,rep:0,mat:{iron:0,coal:0},ups:{},whet:0,alloc:{str:0,dex:0,int:0,faith:0},bonus:{str:0,dex:0,int:0,faith:0},dmg:0,picks:{}};resetBag()}
+function resetGrowth(){G={level:1,exp:0,gold:START_GOLD,points:0,skills:[],clues:[],quests:[],seen:{},fb:null,rep:0,mat:{iron:0,coal:0},ups:{},whet:0,pick:0,mine:null,flags:{},alloc:{str:0,dex:0,int:0,faith:0},bonus:{str:0,dex:0,int:0,faith:0},dmg:0,picks:{}};resetBag()}
 function resetBag(){G.inv=Array(BAG_SIZE).fill(null);G.eq={right:null,left:null,head:null,chest:null,feet:null};sel=null}
 function addItem(name){
  const it=ITEMS[name];register(name);
@@ -622,8 +696,12 @@ function applyEff(eff={},item){
   else if(k==='skill'){if(!G.skills.includes(v))G.skills.push(v)}
   else if(k==='quest'){G.quests=G.quests||[];if(!G.quests.some(q=>q.id===v))G.quests.push({id:v,n:0})}
   else if(k==='full'){G.dmg=0;G.mpUsed=0}
+  else if(k==='give'){if(!hasItem(v))addItem(v);if(v==='녹슨 곡괭이')G.pick=MINE.digs}
+  else if(k==='flag'){G.flags=G.flags||{};G.flags[v]=FLAG_FN[v]()}
+  else if(k==='questDone'){const q=G.quests.find(q=>q.id===v);if(q)q.done=true}
+  else if(k==='upWeapon'){let w=G.eq.right;if(!w){w='무딘 철단검';addItem(w)}G.ups[w]=(G.ups[w]||0)+v}
   else if(k==='rep'){G.rep=Math.max(-100,Math.min(100,(G.rep||0)+v))}
-  else if(k==='iron'||k==='coal'){G.mat=G.mat||{iron:0,coal:0};G.mat[k]=(G.mat[k]||0)+v}
+  else if(k==='iron'||k==='coal'){G.mat=G.mat||{iron:0,coal:0};G.mat[k]=Math.max(0,(G.mat[k]||0)+v)}
   else if(k==='hpSet'){G.dmg=Math.max(0,player().maxHp-v)}
   else if(k==='goldPct'){G.gold=Math.max(0,G.gold+Math.trunc(G.gold*v/100))}
   else G.bonus[k]=(G.bonus[k]||0)+v;
@@ -640,7 +718,8 @@ function deathCheck(){
 }
 function player(){
  const p={...BASE,pdef:0,patk:0,crit:0,items:[]};
- for(const k of UP_STATS)p[k]+=G.alloc[k]+(G.bonus[k]||0)+(G.fb?.[k]||0);   // fb: 전투 중에만 붙는 효과
+ for(const k of UP_STATS)p[k]+=G.alloc[k]+(G.bonus[k]||0)+(G.fb?.[k]||0);
+ p.mp+=G.bonus.mp||0;   // 오팔 등 영구 마나   // fb: 전투 중에만 붙는 효과
  for(const name of Object.values(G.eq)){if(!name)continue;for(const[k,v]of Object.entries(ITEMS[name]?.bonus||{}))p[k]+=v}
  for(const[sl,name]of Object.entries(G.eq)){const L=name&&G.ups?.[name];if(!L||sl==='left')continue;const c=forgeCost(sl,0);sl==='right'?p.patk+=c.add*L:p.pdef+=c.add*L}   // 강화 단계
  p.items=[...Object.values(G.eq),...G.inv].filter(Boolean);
@@ -663,7 +742,7 @@ let cur='cover',i=0,timer=null,finish=null,busy=false;
 const pick=(c,rec)=>(c.check||c.luck)?(rec.ok?c.ok:c.fail):c;   // 판정·확률 선택지는 성공/실패 결과로
 const STORY_ID={};STORY.forEach((s,n)=>{if(s&&s.id)STORY_ID[s.id]=n});
 /* when:['선택지 id', 번호] = 그 선택지에서 그 번호를 골랐을 때만 나오는 페이지 */
-const shown=st=>{if(!st||!st.when)return true;const r=G.picks[STORY_ID[st.when[0]]];return!!r&&r.k===st.when[1]};
+const shown=st=>{if(st&&st.cond&&!st.cond())return false;if(!st||!st.when)return true;const r=G.picks[STORY_ID[st.when[0]]];return!!r&&r.k===st.when[1]};
 const REVIVE='[흔들림]숨이 끊어지려는 순간,\n품속의 영혼의 구슬이 ‹산산이› 부서졌다.\n\n차가운 빛이 몸을 감싸고\n멈췄던 심장이 다시 뛰기 시작했다.';
 function flow(){
  const out=[];let ch='';
@@ -708,7 +787,7 @@ function choose(idx,k,force){
  G.picks[idx]=rec;
  const g0=G.gold;applyEff(br.eff,br.item);if(br.eff?.goldPct)rec.lost=g0-G.gold;
  rec.life=deathCheck();
- if(br.fight){const base=ENEMIES[br.fight],e={...base,...(base.scale?base.scale(player()):{})};delete e.scale;G.fb=null;rec.fs={e,ehp:e.hp,left:(e.count||1)-1,whet:0,log:[e.spar?`${josa(e.name,'과','와')}의 결투가 시작됐다! (져도 죽지 않는다)`:e.count>1?`${josa(e.name,'이','가')} ${e.count}마리 나타났다!`:`${josa(e.name,'이','가')} 달려든다!`],done:false};if(G.whet>0){G.whet--;rec.fs.whet=3;rec.fs.log.push(`숫돌로 간 칼날이 번뜩인다 · 물리 공격력 +3 (남은 ${G.whet}번)`)}}
+ if(br.fight)rec.fs=newFight(makeFoe(br.fight));
 }
 
 /* ══ 배경음악 ══ 화면마다 재생/정지: 표지·프롤로그는 재생, 오프닝 영상 중엔 멈춤 */
@@ -821,6 +900,7 @@ const ILLUST={
  '검은 진흙 쉼터 주점':'illust/tavern.jpg',
  '숲속의 요정들':'illust/fairies.jpg',
  '대장간의 노장 장인':'illust/smithy.jpg',
+ '흑암 탄광 내부':'illust/mine.jpg',
 };
 function illust(name){
  const src=ILLUST[name];
@@ -868,13 +948,13 @@ function typeLine(line,tail,instant){
 const SAVE_KEY='godslayer_save';
 function saveGame(){
  if(cur!=='prologue'||document.body.classList.contains('all'))return;
- try{const st=flow()[i];if(!st||st.dead){localStorage.removeItem(SAVE_KEY);return}
+ try{const st=flow()[i];if(!st||st.dead||G.mine?.dead||G.mine2?.dead){localStorage.removeItem(SAVE_KEY);return}
   localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,G,i,hero:HERO,ch:st.ch||'',t:Date.now()}))}catch(e){}
 }
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return d&&d.v===1&&d.G&&d.G.picks?d:null}catch(e){return null}}
 function resume(d){
  hideMenu();closeSaveModal();G=d.G;if(d.hero)HERO=d.hero;sel=null;
- G.rep??=0;G.mat??={iron:0,coal:0};G.ups??={};G.whet??=0;G.seen??={};G.quests??=[];G.clues??=[];   // 예전 저장에 없던 값
+ G.rep??=0;G.mat??={iron:0,coal:0};G.ups??={};G.whet??=0;G.pick??=0;for(const k of['mine','mine2'])if(G[k]&&G[k].phase==='dig')G[k].phase='idle';G.flags??={};G.seen??={};G.quests??=[];G.clues??=[];   // 예전 저장에 없던 값
  for(const r of Object.values(G.picks)){if(r.fs)r.fs.wait=false;if(r.rest&&!r.rest.done)r.rest=null}   // 하던 미니게임은 처음부터
  i=Math.max(0,Math.min(d.i,flow().length-1));$('stains').innerHTML='';show('prologue');page(true);
 }
@@ -887,7 +967,7 @@ function closeSaveModal(){$('smodal').classList.remove('open')}
 function page(instant){pageRaw(instant);saveGame()}
 function pageRaw(instant){
  const st=flow()[i],p=$('page');clearTimeout(timer);hideTip();menuDot();
- menuLock(!!(st&&st.fight!=null&&!G.picks[st.fight]?.fs?.done));   // 전투 중에는 메뉴를 열 수 없다
+ menuLock(!!(st&&((st.fight!=null&&!G.picks[st.fight]?.fs?.done)||(st.mine!=null&&G[mineKey(st)]?.fight&&!G.picks[G[mineKey(st)].fight]?.fs?.done))));   // 전투 중에는 메뉴를 열 수 없다
  const fightOn=st&&((st.fight!=null&&!G.picks[st.fight]?.fs?.done)||(st.rest!=null&&!G.picks[st.rest]?.rest?.done));clearInterval(mgTimer);cancelAnimationFrame(tRAF);
  $('prologue').classList.toggle('choosing',!!(st&&(st.choices||fightOn||st.dead)));$('more').classList.remove('on');
  if(!st)return;
@@ -903,6 +983,8 @@ function pageRaw(instant){
   return;
  }
  if(st.fight!=null)return fightUI(st.fight);
+ if(st.mine!=null)return mineUI(st);
+ if(st.hub)return hubUI(st);
  if(st.shop)return shopUI(st);
  if(st.rest!=null)return restUI(st.rest);
  if(st.dead){
@@ -922,7 +1004,7 @@ function pageRaw(instant){
 /* 능력치 화면과 아래 메뉴창이 같이 쓰는 조각들 */
 function statParts(){
  const pl=player(),pts=G.points,bar=(n,v,m,c,cls='')=>`<div class="bar ${cls}"><span>${n}</span><i><b style="width:${Math.min(100,v/m*100)}%;background:${c}"></b></i><em>${v} / ${m}</em></div>`;
- const info=n=>{if(!n)return'';const it=ITEMS[n]||{};const L=G.ups?.[n]||0;const b=bonusText(it.bonus)+(L&&it.slot&&it.slot!=='left'?`, 강화 +${L} (${forgeCost(it.slot,0).stat} +${forgeCost(it.slot,0).add*L})`:'');return`<b class="${it.rare?'rare':''}">${esc(n)}${L?' +'+L:''}</b>${it.rare?' <i class="rtag">희귀</i>':''} · ${esc(it.desc||'')}${b?' · '+b:''}${it.slot?' · '+SLOTS[it.slot]:''}`};
+ const info=n=>{if(!n)return'';const it=ITEMS[n]||{};const L=G.ups?.[n]||0;const b=bonusText(it.bonus)+(L&&it.slot&&it.slot!=='left'?`, 강화 +${L} (${forgeCost(it.slot,0).stat} +${forgeCost(it.slot,0).add*L})`:'');return`<b class="${it.rare?'rare':''}">${esc(n)}${L?' +'+L:''}</b>${it.rare?' <i class="rtag">희귀</i>':''} · ${esc(it.desc||'')}${n==='녹슨 곡괭이'?` · 내구도 ${G.pick||0}/${MINE.digs}`:''}${b?' · '+b:''}${it.slot?' · '+SLOTS[it.slot]:''}`};
  const none=t=>`<div class="sk-none">${t}</div>`;
  const keys=Object.keys(ITEMS),got=keys.filter(n=>CODEX.has(n)).length;
  return{
@@ -993,9 +1075,78 @@ function hideMenu(){menuOpen=null;$('mpanel').classList.remove('on');document.qu
 function closeMenu(){
  if(!menuOpen)return;menuOpen=null;sel=null;hideTip();$('mpanel').classList.remove('on');
  document.querySelectorAll('#mbar [data-menu]').forEach(b=>b.setAttribute('aria-pressed','false'));
- const st=flow()[i];if(st&&(st.stats||(st.fight!=null&&!busy))){$('page').dataset.keep='1';page(true)}   // 능력치 페이지가 열려 있으면 바뀐 값으로 다시 그림
+ const st=flow()[i];if(st&&(st.stats||((st.fight!=null||(st.mine!=null&&G[mineKey(st)]?.phase!=='dig'))&&!busy))){$('page').dataset.keep='1';page(true)}   // 능력치 페이지가 열려 있으면 바뀐 값으로 다시 그림
 }
 function menuDot(){const b=document.querySelector('#mbar [data-menu="stat"]');if(b)b.classList.toggle('dot',G.points>0)}
+
+/* ══ 탄광 채굴 화면 ══ 구역 고르기 → 채굴(게이지) → 성공·대성공·실패(기습 전투). 10번째는 고정 사건 */
+function deadUI(){
+ const p=$('page');$('prologue').classList.add('choosing');p.scrollTop=0;
+ p.innerHTML=`<div class="dead"><span class="tt">&lt;죽음&gt;</span><span class="pa big">당신은 차가운 갱도의 일부가 되었다.</span><span class="pa">아무도 당신의 이름을 기억하지 않을 것이다.</span><button id="retry">처음부터 다시</button></div>`;
+ $('retry').onclick=e=>{e.stopPropagation();cover()};
+}
+const mineKey=st=>st.key||'mine';
+function mineUI(st){
+ const p=$('page'),key=mineKey(st),Q=st.quota;
+ const enough=()=>(G.mat.coal||0)>=5&&(G.mat.iron||0)>=3;
+ if(!G[key]){G[key]={area:'right',n:0,fights:0,fight:null,phase:'idle',t0:0,log:[Q?'다시 갱도로 들어섰다. 석탄 5개, 철 3개를 채워야 한다.':'갱도 안은 칠흑같이 어둡다.'],done:false,left:false,dead:false};
+  if(!Q&&!hasItem('녹슨 곡괭이')&&!G.pick){addItem('녹슨 곡괭이');G.pick=MINE.digs}
+  if(Q&&enough())G[key].done=true}
+ const M=G[key];
+ if(M.fight){const rec=G.picks[M.fight];
+  if(rec&&rec.fs.done==='dead'){M.dead=true;return deadUI()}
+  if(rec){$('prologue').classList.toggle('choosing',!rec.fs.done);return fightUI(M.fight)}
+  M.fight=null}
+ const dig=M.phase==='dig',fin=M.done||M.left;
+ $('prologue').classList.toggle('choosing',!fin);
+ p.scrollTop=0;
+ p.innerHTML=`<div class="mine"><span class="tt">&lt;${esc(st.title||'채굴')}&gt; · ${Q?'필요한 광석 모으기':`채굴 ${M.n} / ${MINE.digs}`}</span>
+  <div class="mst">${Q?'':`곡괭이 내구도 <b>${G.pick||0}</b> · `}석탄 <b>${G.mat.coal}</b>${Q?' / 5':''} · 철 <b>${G.mat.iron}</b>${Q?' / 3':''}</div>
+  <div class="mar">${Object.entries(MINE.area).map(([k,a])=>`<button data-area="${k}" aria-pressed="${M.area===k}"${dig||fin?' disabled':''}><b>${a.name}</b><small>${a.hint}</small></button>`).join('')}</div>
+  <div class="mgb"><i id="mgauge" style="width:${dig?Math.min(100,(Date.now()-M.t0)/MINE.time*100):0}%"></i></div>
+  <div class="mbt">${fin?`<div class="fres">${M.left?'탄광을 빠져나왔다.':Q?'필요한 광석을 모두 캤다.':'채굴을 마쳤다.'}<small>NEXT를 눌러 계속</small></div>`:`<button data-mine="dig"${dig?' disabled':''}>${dig?'채굴 중…':'채굴하기'}</button>${Q?`<button data-mine="rest" class="ghost"${dig||G.gold<30?' disabled':''}>마을에서 쉬고 오기<br><small>30골드 · 체력·마나 회복</small></button>`:`<button data-mine="leave" class="ghost"${dig?' disabled':''}>중도 철수</button>`}`}</div>
+  <div class="flog">${M.log.slice(-4).map((l,j,a)=>`<div${j===a.length-1?' class="new"':''}>${l}</div>`).join('')}</div>
+  ${fin?'':`<small class="mhelp">성공 ${MINE.ok}% · 대성공 ${MINE.great}% · 실패 ${100-MINE.ok-MINE.great}% (소리에 몬스터가 기습) · ${Q?'석탄 5개와 철 3개를 채우면 끝난다':'위험하면 언제든 중도 철수'}</small>`}</div>`;
+ p.querySelectorAll('[data-area]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.area=b.dataset.area;page(true)});
+ p.querySelectorAll('[data-mine]').forEach(b=>b.onclick=e=>{e.stopPropagation();const act=b.dataset.mine;
+  if(act==='leave'){M.left=true;M.log.push('<b>중도 철수</b> · 갱도 입구로 달아났다.');page(true);return}
+  if(act==='rest'){if(G.gold<30)return;G.gold-=30;G.dmg=0;G.mpUsed=0;M.log.push('마을 여관에서 한숨 자고 돌아왔다 · 골드 -30 · 체력·마나 회복');floatFx('체력·마나 회복','#2e7d4f');page(true);return}
+  if(!Q&&(G.pick||0)<=0){M.log.push('곡괭이가 없다.');page(true);return}
+  M.phase='dig';M.t0=Date.now();M.tick=0;page(true)});
+ if(dig){clearInterval(mgTimer);mgTimer=setInterval(()=>{const k=(Date.now()-M.t0)/MINE.time,g=$('mgauge');if(g)g.style.width=Math.min(100,k*100)+'%';
+  const t=Math.floor(k*MINE.time/1250);if(t>M.tick){M.tick=t;sfx('chop',{rate:1.25,vol:.45})}
+  if(k>=1){clearInterval(mgTimer);digDone(M,Q,key)}},100)}
+}
+function digDone(M,Q,key){
+ M.phase='idle';M.n++;if(!Q)G.pick=Math.max(0,(G.pick||0)-1);
+ const roll=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ if(!Q&&M.n>=MINE.digs){M.done=true;M.log.push('<b class="cr">쿠르릉!</b> 무른 암벽이 와르르 무너져 내렸다…');sfx('thud',{rate:.5,vol:1});fx('shake',$('prologue'))}
+ else{const r=Math.random()*100;
+  if(r<MINE.great){const c=roll(3,4),gem=MINE.gems[Math.floor(Math.random()*MINE.gems.length)];applyEff({coal:c,iron:2});const ok=addItem(gem);
+   M.log.push(`<b class="cr">대성공!</b> 석탄 +${c} · 철 +2 · 희귀 원석 「${gem}」${ok?'':' (소지품이 가득 차 놓쳤다)'}`);floatFx(`대성공! ${gem}`,'#6a2a9a')}
+  else if(r<MINE.great+MINE.ok){if(Math.random()<.5){const c=roll(1,2);applyEff({coal:c});M.log.push(`성공 · 석탄 +${c}`);floatFx(`석탄 +${c}`,'#3a2e25')}else{applyEff({iron:1});M.log.push('성공 · 철 +1');floatFx('철 +1','#5a5a6a')}}
+  else{M.log.push('<b class="cr">쾅!</b> 곡괭이 소리가 갱도에 울려 퍼졌다…');sfx('thud',{rate:.7,vol:1});mineFight(M,key)}
+  if(Q&&!M.fight&&(G.mat.coal||0)>=5&&(G.mat.iron||0)>=3){M.done=true;M.log.push('<b>석탄 5개, 철 3개를 모두 채웠다!</b>')}}
+ if(!Q&&G.pick<=0&&hasItem('녹슨 곡괭이')){removeItem('녹슨 곡괭이');M.log.push('녹슨 곡괭이가 마침내 부러졌다.')}
+ page(true);
+}
+function mineFight(M,key){
+ const w=MINE.area[M.area].w;let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0),k='rat';
+ for(const[n,v]of Object.entries(w)){if((r-=v)<0){k=n;break}}
+ const R=ENEMIES[k].reward,gold=R.gold[0]+Math.floor(Math.random()*(R.gold[1]-R.gold[0]+1)),eff={exp:R.exp,gold};let gain=`경험치 +${R.exp} · 골드 +${gold}`;
+ if(Math.random()<.1){const m=Math.random()<.5?'iron':'coal';eff[m]=1;gain+=` · ${m==='iron'?'철':'석탄'} +1`}
+ const fk=(key==='mine'?'m':key+'_')+(++M.fights);G.picks[fk]={k:0,br:{fight:k,win:{eff,gain}},fs:newFight(makeFoe(k))};M.fight=fk;
+}
+/* ══ 허브: 여러 번 오갈 수 있는 행동 메뉴 (주점 상점 · 대장간 · 떠나기) ══ */
+function hubUI(st){
+ const p=$('page'),H=G[st.key]=G[st.key]||{view:'menu',leave:false};
+ if(H.view!=='menu'){$('prologue').classList.add('choosing');const v=st.views[H.view];return shopUI({...v,backTo:st.key})}
+ $('prologue').classList.add('choosing');p.scrollTop=0;
+ p.innerHTML=`<div>${esc(st.q||'무엇을 하겠는가.')}</div><div class="ch">${st.opts.map((o,k)=>`<button data-hub="${o.go}">${k+1}. ${esc(o.t)}<small>${esc(o.hint||'')}</small></button>`).join('')}</div>`;
+ p.querySelectorAll('[data-hub]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.hub;
+  if(g==='leave'){H.leave=true;i++;page();return}
+  H.view=g;page(true)});
+}
 
 /* 상점: 산 물건은 소지품으로 들어가고, 능력치 화면에서 사용한다 */
 function shopUI(st){
@@ -1005,11 +1156,27 @@ function shopUI(st){
   <div class="gold"><i></i>골드 <b>${G.gold.toLocaleString()}</b></div>
   ${st.shop.map(n=>{const it=ITEMS[n],lock=it.lock&&!G.quests?.some(q=>q.id===it.lock&&q.done),no=G.gold<it.price,b=bonusText(it.bonus);return`<div class="si${it.rare?' rare':''}"><span class="slot has">${ICONS[it.icon]||''}</span><div><b>${esc(n)}${it.rare?' <i class="rtag">희귀</i>':''}</b><small>${esc(b||it.desc)}${lock?`<br><span class="lk">${esc(QUESTS[it.lock]?.name||'')} 퀘스트를 끝내면 살 수 있다</span>`:''}</small></div><button data-buy="${esc(n)}"${no||full||lock?' disabled':''}>${lock?'잠김':it.price+' 골드'}</button></div>`}).join('')}
   <div class="shn">${full?'소지품이 가득 찼다.':'산 물건은 소지품에 들어가요. 아래 메뉴의 소지품에서 장착하거나 사용할 수 있어요.'}</div>
+  ${st.inn?`<div class="si"><span class="slot has">${ICONS.bed}</span><div><b>방을 빌려 쉰다</b><small>체력·마나 모두 회복</small></div><button data-inn${G.gold<st.inn?' disabled':''}>${st.inn} 골드</button></div>`:''}
   ${st.forge?forgeHTML():''}
-  <small class="shx">NEXT를 눌러 계속</small></div>`;
+  ${st.gems?gemHTML():''}
+  ${st.backTo?'<button class="shback" data-back>돌아가기</button>':''}
+  ${st.backTo?'':'<small class="shx">NEXT를 눌러 계속</small>'}</div>`;
  p.scrollTop=keep;
  p.querySelectorAll('[data-buy]').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.buy,it=ITEMS[n];if(G.gold<it.price||!addItem(n))return;G.gold-=it.price;floatFx(`${n} 구입`,'#7a5a32');p.dataset.keep='1';shopUI(st);saveGame()});
+ p.querySelectorAll('[data-back]').forEach(b=>b.onclick=e=>{e.stopPropagation();G[st.backTo].view='menu';page(true)});
+ p.querySelectorAll('[data-inn]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(G.gold<st.inn)return;G.gold-=st.inn;G.dmg=0;G.mpUsed=0;floatFx('체력·마나 회복','#2e7d4f');p.dataset.keep='1';shopUI(st);saveGame()});
+ p.querySelectorAll('[data-gem]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.gem;if(!hasItem(g))return;
+  if(g==='미스릴'){const w=G.eq.right;if(!w)return;G.ups[w]=(G.ups[w]||0)+1;floatFx(`${w} +${G.ups[w]}`,'#6a2a9a')}
+  else if(g==='오팔'){G.bonus.mp=(G.bonus.mp||0)+20;floatFx('최대 마나 +20','#23468a')}
+  else if(g==='다이아몬드'){G.gold+=500;floatFx('골드 +500','#8a6410')}
+  removeItem(g);sfx('chop',{rate:1.4});p.dataset.keep='1';shopUI(st);saveGame()});
  p.querySelectorAll('[data-forge]').forEach(b=>b.onclick=e=>{e.stopPropagation();const sl=b.dataset.forge,n=G.eq[sl];if(!n)return;const L=G.ups[n]||0,c=forgeCost(sl,L);if(G.mat.iron<c.iron||G.gold<c.gold)return;G.mat.iron-=c.iron;G.gold-=c.gold;G.ups[n]=L+1;sfx('chop',{rate:1.3});floatFx(`${n} +${L+1}`,'#8a6410');p.dataset.keep='1';shopUI(st);saveGame()});
+}
+/* 희귀 원석을 바르토에게: 미스릴 = 무기 +1강, 오팔 = 최대 마나 +20, 다이아몬드 = 500골드 */
+function gemHTML(){
+ const own=MINE.gems.filter(hasItem);if(!own.length)return'';
+ const what={미스릴:G.eq.right?`${G.eq.right} 강화 +1 (철·골드 없이)`:'오른손에 무기를 장착해야 한다',오팔:'최대 마나 +20 영구 증가',다이아몬드:'500 골드에 판다'};
+ return`<span class="tt">&lt;희귀 원석&gt;</span><div class="shn">바르토: "허, 이걸 어디서 캤냐? 이리 줘 봐라."</div>${own.map(g=>`<div class="si rare"><span class="slot has">${ICONS[ITEMS[g].icon]}</span><div><b>${g}</b><small>${what[g]}</small></div><button data-gem="${g}"${g==='미스릴'&&!G.eq.right?' disabled':''}>맡기기</button></div>`).join('')}`;
 }
 function forgeHTML(){
  const rows=['right','head','chest','feet'].filter(sl=>G.eq[sl]).map(sl=>{const n=G.eq[sl],L=G.ups?.[n]||0,c=forgeCost(sl,L),ok=(G.mat?.iron||0)>=c.iron&&G.gold>=c.gold;
@@ -1017,6 +1184,11 @@ function forgeHTML(){
  return`<span class="tt">&lt;강화&gt;</span><div class="shn">장착한 장비를 철로 벼린다 · 무기는 물리 공격력 +4, 방어구는 물리 방어력 +2<br>가진 철 <b>${G.mat?.iron||0}</b>개</div>${rows||'<div class="shn">강화할 장비를 장착하고 있지 않다.</div>'}`;
 }
 const ICONS={
+ bed:'<svg viewBox="0 0 32 32"><path d="M3 22h26v5h-2v-2H5v2H3z" fill="#6b4a2a"/><path d="M5 16h22a2 2 0 012 2v4H3v-4a2 2 0 012-2z" fill="#c8b490" stroke="#5a3a1a"/><rect x="6" y="12" width="8" height="5" rx="2" fill="#efe3c8" stroke="#8a6a3a"/></svg>',
+ pick:'<svg viewBox="0 0 32 32"><path d="M5 9c6-5 16-5 22 0-2 0-6-1-11-1S7 9 5 9z" fill="#8a7a6a" stroke="#3a2e25" stroke-width="1.2"/><path d="M15 8h2v20h-2z" fill="#6b4a2a" stroke="#3a2412"/><path d="M8 8l2 1M22 8l2-1" stroke="#9b4a1c" stroke-width="1.5"/></svg>',
+ mithril:'<svg viewBox="0 0 32 32"><path d="M16 3l9 8-4 17H11L7 11z" fill="#9fd4ff" stroke="#2a5a8a" stroke-width="1.2"/><path d="M16 3v25M7 11h18" stroke="#e8f6ff" stroke-width=".8" opacity=".8"/></svg>',
+ opal:'<svg viewBox="0 0 32 32"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1e8"/><stop offset=".4" stop-color="#b8f0e0"/><stop offset=".7" stop-color="#c8c0ff"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs><ellipse cx="16" cy="16" rx="10" ry="12" fill="url(#opg)" stroke="#6a5a7a" stroke-width="1.2"/><ellipse cx="13" cy="11" rx="3" ry="2" fill="#fff" opacity=".7"/></svg>',
+ diamond:'<svg viewBox="0 0 32 32"><path d="M8 6h16l5 7-13 16L3 13z" fill="#e8f4ff" stroke="#4a6a8a" stroke-width="1.2"/><path d="M3 13h26M8 6l4 7 4-7 4 7 4-7M12 13l4 16 4-16" stroke="#8ab0d0" stroke-width=".8" fill="none"/></svg>',
  dagger:'<svg viewBox="0 0 32 32"><path d="M24 4l4 4-12 12-4-4z" fill="#a8a29a" stroke="#3a342c" stroke-width="1.2"/><path d="M10 15l7 7-2 2-7-7z" fill="#6b4a2a" stroke="#3a2a1a"/><path d="M10 21l-5 5 1.5 1.5 5-5z" fill="#4a3220"/></svg>',
  armor:'<svg viewBox="0 0 32 32"><path d="M9 5l4 2h6l4-2 5 4-3 6v12H7V15L4 9z" fill="#7a5232" stroke="#3a2412" stroke-width="1.2"/><g fill="#c8c0b0"><circle cx="12" cy="14" r="1.2"/><circle cx="20" cy="14" r="1.2"/><circle cx="12" cy="20" r="1.2"/><circle cx="20" cy="20" r="1.2"/><circle cx="16" cy="17" r="1.2"/></g></svg>',
  whet:'<svg viewBox="0 0 32 32"><path d="M5 20l16-10 6 4-16 10z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1.2"/><path d="M5 20v3l6 4v-3zM11 24v3l16-10v-3z" fill="#5a5a5a"/><path d="M10 19l10-6" stroke="#c8c8c8" stroke-width="1"/></svg>',
@@ -1062,18 +1234,29 @@ const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&c<
    예) smash:{name:'강타',type:'active',mp:6,desc:'물리 공격력의 1.6배 피해'}
        tough:{name:'강인함',type:'passive',desc:'최대 체력 +10'} */
 const SKILL_DB={
- smash:{name:'강타',type:'active',mp:10,dmg:20,desc:'적에게 20의 추가 물리 피해'},   // dmg: 보통 공격에 더하는 피해
+ smash:{name:'강타',type:'active',mp:10,dmg:7,desc:'적에게 7의 추가 물리 피해'},   // dmg: 보통 공격에 더하는 피해
 };
 const learned=type=>(G.skills||[]).map(id=>({id,...SKILL_DB[id]})).filter(k=>k.name&&k.type===type);
 const SKILLS={get length(){return learned('active').length},map(f){return learned('active').map(f)}};
 const PORTRAIT={
  me:'<svg viewBox="0 0 60 70"><path d="M30 6c9 0 14 7 14 15 0 5-2 8-4 10l8 6c4 3 6 9 6 16v11H6V53c0-7 2-13 6-16l8-6c-2-2-4-5-4-10 0-8 5-15 14-15z" fill="#3b2a1e"/><path d="M19 22c2-9 20-9 22 0-3-3-19-3-22 0z" fill="#5a4030"/><path d="M48 18l6-6 2 2-6 6-1 22h-2z" fill="#8a7a66"/></svg>',
+ rat:'<svg viewBox="0 0 70 60"><path d="M6 40c2-10 12-16 24-16 8 0 14 3 18 8l10-2 6 6-6 3-4 6H14c-5 0-8-2-8-5z" fill="#1e1a18"/><path d="M12 30l4-6 4 5M22 25l4-7 4 6" fill="#2e2622"/><circle cx="52" cy="35" r="1.8" fill="#e74c3c"/><path d="M58 39l2 3 2-3" fill="#ece4d4"/><path d="M6 42C0 44-2 50 2 54" stroke="#3a2a22" stroke-width="2" fill="none"/></svg>',
+ lurker:'<svg viewBox="0 0 60 70"><path d="M30 8c10 0 15 8 14 16l8 8c4 6 3 14 2 22v12H6V54c-1-8-2-16 2-22l8-8C15 16 20 8 30 8z" fill="#1a1716"/><path d="M14 30l6 4M40 22l6 6M20 50l8-3M34 44l8 4" stroke="#4a3a2a" stroke-width="2"/><circle cx="25" cy="24" r="2" fill="#ff7a2a"/><circle cx="35" cy="24" r="2" fill="#ff7a2a"/><path d="M24 32c3 2 9 2 12 0" stroke="#ff7a2a" stroke-width="1.2" fill="none" opacity=".8"/></svg>',
+ spider:'<svg viewBox="0 0 70 60"><g stroke="#2a2420" stroke-width="2.5" fill="none"><path d="M30 30L10 14 4 24M30 32L6 30 2 42M40 30l20-16 6 10M40 32l24-2 4 12M32 36L18 50M38 36l14 14"/></g><ellipse cx="35" cy="22" rx="7" ry="6" fill="#2a2420"/><ellipse cx="35" cy="38" rx="12" ry="11" fill="#c8b060" opacity=".85" stroke="#2a2420" stroke-width="1.5"/><circle cx="32" cy="20" r="1.3" fill="#ffe07a"/><circle cx="38" cy="20" r="1.3" fill="#ffe07a"/></svg>',
  warrior:'<svg viewBox="0 0 60 70"><path d="M30 8c8 0 12 6 12 13 0 5-2 8-4 10l10 5c5 3 8 9 8 17v13H4V53c0-8 3-14 8-17l10-5c-2-2-4-5-4-10 0-7 4-13 12-13z" fill="#3a2a22"/><path d="M24 18l4 6M33 16l-2 7" stroke="#c0392b" stroke-width="1.4" opacity=".8"/><path d="M52 4l3 2-8 40h-3z" fill="#9a9488"/><path d="M42 46h12v3H42z" fill="#6b4a2a"/></svg>',
  goblin:'<svg viewBox="0 0 60 70"><path d="M30 14c8 0 13 5 13 12l12-6-6 12c-1 4-4 7-8 8l8 6c4 3 5 8 5 14v10H6V60c0-6 1-11 5-14l8-6c-4-1-7-4-8-8L5 20l12 6c0-7 5-12 13-12z" fill="#2f3a22"/><circle cx="25" cy="28" r="2" fill="#e8c840"/><circle cx="35" cy="28" r="2" fill="#e8c840"/><path d="M24 35l3 2 3-2 3 2 3-2" stroke="#ece4d4" stroke-width="1.4" fill="none"/><path d="M50 40l7-12 2 1-6 13z" fill="#7a6a56"/></svg>',
  fairy:'<svg viewBox="0 0 60 70"><g fill="rgb(140 180 150 / .55)" stroke="#3d5a48" stroke-width="1"><path d="M30 34C18 14 4 16 8 30c3 9 14 10 22 6z"/><path d="M30 34C42 14 56 16 52 30c-3 9-14 10-22 6z"/><path d="M30 38c-8 4-16 14-10 20 5 4 9-6 10-14zM30 38c8 4 16 14 10 20-5 4-9-6-10-14z"/></g><circle cx="30" cy="26" r="5" fill="#2e2a24"/><path d="M27 32h6l2 18h-10z" fill="#2e2a24"/><circle cx="28.3" cy="25.5" r=".9" fill="#e74c3c"/><circle cx="31.7" cy="25.5" r=".9" fill="#e74c3c"/></svg>',
  dog:'<svg viewBox="0 0 70 60"><path d="M8 34c2-8 10-12 18-12h14l6-8 4 2-1 7 6 3c5 2 9 6 9 10l-6 2-8-1-3 4v13h-5l-1-10-14 1-2 9h-5l1-11c-6-1-11-4-13-9z" fill="#2e2620"/><path d="M53 27l5 2" stroke="#c0392b" stroke-width="2"/><circle cx="51" cy="25" r="1.6" fill="#e74c3c"/><path d="M60 34l3 2-2 1" fill="#ece4d4"/><path d="M8 34c-4-2-6-6-5-10 2 3 4 5 7 6" fill="#2e2620"/></svg>',
 };
-function fightCtx(idx){const rec=G.picks[idx],st=STORY[idx],c=st.choices[rec.k],br=pick(c,rec);return{rec,br,e:rec.fs.e||ENEMIES[br.fight],fs:rec.fs}}
+function fightCtx(idx){const rec=G.picks[idx],br=rec.br||pick(STORY[idx].choices[rec.k],rec);return{rec,br,e:rec.fs.e||ENEMIES[br.fight],fs:rec.fs}}   // rec.br: 탄광 기습처럼 선택지 밖의 전투
+/* 새 전투 상태 */
+function newFight(e){
+ G.fb=null;
+ const fs={e,ehp:e.hp,left:(e.count||1)-1,whet:0,dot:{},log:[e.spar?`${josa(e.name,'과','와')}의 결투가 시작됐다! (져도 죽지 않는다)`:e.count>1?`${josa(e.name,'이','가')} ${e.count}마리 나타났다!`:`${josa(e.name,'이','가')} 달려든다!`],done:false};
+ if(G.whet>0){G.whet--;fs.whet=3;fs.log.push(`숫돌로 간 칼날이 번뜩인다 · 물리 공격력 +3 (남은 ${G.whet}번)`)}
+ return fs;
+}
+const makeFoe=k=>{const base=ENEMIES[k],e={...base,...(base.scale?base.scale(player()):{})};delete e.scale;return e};
 function fightUI(idx){
  const p=$('page'),{rec,e,fs}=fightCtx(idx),pl=player();
  if(!fs.turn){fs.turn=DERIVED[9][1](pl)>=e.spd?'me':'foe';fs.round=1;fs.menu='main'}
@@ -1088,7 +1271,7 @@ function fightUI(idx){
  p.scrollTop=0;
  p.innerHTML=`<div class="fight"><span class="tt">&lt;전투&gt; · ${fs.round}턴 · ${fs.done?'종료':fs.turn==='me'?'나의 차례':'적의 차례'}</span>
   <div class="arena">
-   <div class="side me${fs.turn==='me'&&!fs.done?' act':''}${hit('me')}"><span class="flv">Lv.${G.level}</span><div class="pt" data-ptip="me" tabindex="0" role="button" aria-label="내 능력치"><img src="${PORTRAITS[HERO.portrait]}" alt="">${pop('me')}</div><b>${esc(HERO.name||'나')}</b>${bar(pl.curHp,pl.maxHp,'#9b1c1c')}${bar(pl.curMp,pl.maxMp,'#23468a')}</div>
+   <div class="side me${fs.turn==='me'&&!fs.done?' act':''}${hit('me')}"><span class="flv">Lv.${G.level}</span><div class="pt" data-ptip="me" tabindex="0" role="button" aria-label="내 능력치"><img src="${PORTRAITS[HERO.portrait]}" alt="">${pop('me')}</div><b>${esc(HERO.name||'나')}</b>${bar(pl.curHp,pl.maxHp,'#9b1c1c')}${bar(pl.curMp,pl.maxMp,'#23468a')}${Object.entries(fs.dot||{}).filter(([,v])=>v>0).map(([k,v])=>`<span class="dbf">${FOE_SKILLS[k].name} ${v}</span>`).join('')}</div>
    <div class="vs">VS</div>
    <div class="side foe${fs.turn==='foe'&&!fs.done?' act':''}${hit('foe')}${fs.ehp<=0?' down':''}"><span class="flv">Lv.${e.lv||1}</span><div class="pt" data-ptip="foe" tabindex="0" role="button" aria-label="${esc(e.name)} 능력치">${e.img?`<img src="${e.img}" alt="">`:(PORTRAIT[e.portrait||'dog']||'')}${pop('foe')}</div><b>${esc(e.name)}${e.count>1?` ${e.count-(fs.left||0)}/${e.count}`:''}</b>${bar(fs.ehp,e.hp,'#6b5238')}</div>
   </div>
@@ -1107,7 +1290,7 @@ function fightUI(idx){
 }
 function endCheck(idx){
  const{rec,br,fs}=fightCtx(idx);
- if(fs.done){rec.fres=fs.done;G.fb=null;if(fs.done==='win')rec.leveled=applyEff(br.win.eff,br.win.item)>0;if(fs.done==='lose')applyEff(br.lose.eff,br.lose.item)}
+ if(fs.done){rec.fres=fs.done;G.fb=null;fs.dot={};if(fs.done==='win')rec.leveled=applyEff(br.win.eff,br.win.item)>0;if(fs.done==='lose')applyEff(br.lose.eff,br.lose.item)}
 }
 function myTurn(idx,act){
  const{e,fs}=fightCtx(idx),pl=player(),atk=DERIVED[2][1](pl)+(fs.whet||0),crit=DERIVED[8][1](pl),L=t=>fs.log.push(t);
@@ -1121,7 +1304,8 @@ function myTurn(idx,act){
    fs.ehp-=d;fs.fx={side:'foe',text:'-'+d,crit:cr};sfx('slice');if(cr)sfx('chop',{rate:.85,vol:1,delay:40});
    L(sk?`<b class="cr">${esc(sk.name)}!</b> ${d}의 피해를 입혔다.`:cr?`<b class="cr">치명타!</b> ${d}의 피해를 입혔다.`:`${d}의 피해를 입혔다.`);
    if(fs.ehp<=0&&fs.left>0){fs.left--;fs.ehp=e.hp;L(`${josa(e.name,'을','를')} 쓰러뜨렸다! 다음 ${josa(e.name,'이','가')} 날아든다!`)}
-   else if(fs.ehp<=0){fs.ehp=0;L(`${josa(e.name,'을','를')} 쓰러뜨렸다!`);fs.done='win'}
+   else if(fs.ehp<=0){fs.ehp=0;L(`${josa(e.name,'을','를')} 쓰러뜨렸다!`);fs.done='win';
+    if(e.passive?.includes('blast')){const b=10;G.dmg+=b;fs.fx={side:'me',text:'-'+b};sfx('thud',{rate:.6,vol:1});fx('shake',$('prologue'));L(`<b class="cr">배가 터지며 가스가 폭발했다!</b> ${b}의 피해를 입었다.`);const life=deathCheck();if(life==='revived')L('<b class="cr">영혼의 구슬이 부서지며 다시 일어섰다!</b>');if(life==='dead')fs.done='dead'}}
   }
  }else if(act==='pray'){
   const sk=SKILLS[1];G.mpUsed=(G.mpUsed||0)+sk.mp;
@@ -1138,15 +1322,22 @@ function foeTurn(idx){
  else{
   const d=Math.max(1,Math.round((e.atk-def)*rnd(.85,1.15)));G.dmg+=d;fs.fx={side:'me',text:'-'+d};sfx('chop',{rate:.7,vol:.9});sfx('thud',{rate:.8,vol:1,delay:30});
   L(`${e.name}${e.hit||'에게 맞아'} ${d}의 피해를 입었다.`);
+  fs.dot=fs.dot||{};
+  if(e.passive?.includes('bleed')&&Math.random()*100<FOE_SKILLS.bleed.chance){fs.dot.bleed=FOE_SKILLS.bleed.turns;L('<b class="cr">출혈!</b> 상처에서 피가 멎지 않는다.')}
+  if(e.passive?.includes('burn')){fs.dot.burn=FOE_SKILLS.burn.turns;L('<b class="cr">화상!</b> 유황 불꽃이 살을 태운다.')}
   if(e.passive?.includes('cunning')&&(fs.cun||0)<2){fs.cun=(fs.cun||0)+1;e.eva+=2;e.spd+=2;L(`<b class="cr">${esc(e.name)}의 영악함</b> · 민첩 +2 (${fs.cun}/2)`)}fx('shake',$('prologue'));
   if(e.spar&&player().curHp<=0){G.dmg=player().maxHp-1;fs.done='lose';L(`무릎을 꿇었다. ${josa(e.name,'이','가')} 검을 거뒀다.`)}
   else{const life=deathCheck();
   if(life==='revived')L('<b class="cr">영혼의 구슬이 부서지며 다시 일어섰다!</b>');
   if(life==='dead')fs.done='dead';}
  }
+ if(!fs.done&&fs.dot){   // 출혈·화상: 적의 턴이 끝날 때 피해
+  for(const k of['bleed','burn']){if(!fs.dot[k])continue;const d=FOE_SKILLS[k].dmg;G.dmg+=d;fs.dot[k]--;L(`${FOE_SKILLS[k].name}으로 ${d}의 피해를 입었다.${fs.dot[k]?` (${fs.dot[k]}턴 남음)`:''}`)}
+  const life=deathCheck();if(life==='revived')L('<b class="cr">영혼의 구슬이 부서지며 다시 일어섰다!</b>');if(life==='dead')fs.done='dead';
+ }
  if(!fs.done){fs.turn='me';fs.round++}
  endCheck(idx);
- if(cur==='prologue'&&flow()[i]?.fight===idx)page(true);
+ if(cur==='prologue'){const st=flow()[i];if(st&&(st.fight===idx||(st.mine!=null&&G[mineKey(st)]?.fight===idx)))page(true)}
 }
 /* ══ 휴식 미니게임 ══ 전투가 끝나면 무작위로 하나. 결과만큼 잃은 체력을 회복 */
 /* ══ 휴식 미니게임 ══ 전투가 끝나면 셋 중 하나가 무작위로. 결과만큼 잃은 체력을 회복 */
@@ -1290,6 +1481,10 @@ function next(){
  const f=flow(),st=f[i];if(st&&(st.choices||st.dead))return;
  if(st&&st.fight!=null&&!G.picks[st.fight]?.fs?.done)return;
  if(st&&st.rest!=null&&!G.picks[st.rest]?.rest?.done)return;
+ if(st&&st.hub&&!G[st.key]?.leave)return;
+ if(st&&st.mine!=null){const M=G[mineKey(st)];if(!M)return;
+  if(M.fight){const rec=G.picks[M.fight];if(rec?.fs.done==='win'){M.log.push(`승리 · ${rec.br.win.gain}`);M.fight=null;page(true)}return}
+  if(!(M.done||M.left))return}
  if(i<f.length-1){i++;page();return}
  /* 프롤로그 끝: 다음 화면이 생기면 여기서 넘긴다 */
  openModal('다음 화면');
@@ -1308,7 +1503,7 @@ function toggleAll(){
 }
 /* ══ 관리자 메뉴 ══ 어떤 화면·장면으로든 바로 이동 + 테스트 도구 */
 function autoWin(idx){
- const rec=G.picks[idx];if(!rec||!rec.fs)return;const st=STORY[idx],c=st.choices[rec.k],br=pick(c,rec);
+ const rec=G.picks[idx];if(!rec||!rec.fs)return;const{br}=fightCtx(idx);
  rec.fs.done='win';rec.fs.ehp=0;rec.fs.left=0;rec.fres='win';G.fb=null;rec.leveled=applyEff(br.win.eff,br.win.item)>0;
 }
 function pageLabel(st){
@@ -1320,7 +1515,8 @@ function adminJump(t){
  closeAdmin();hideMenu();clearInterval(mgTimer);busy=false;$('black').classList.remove('on');
  if(t.screen){if(t.screen==='cover')return cover();if(t.screen==='intro'){show('intro');return playIntro()}if(t.screen==='create')return toCreate()}
  resetGrowth();$('stains').innerHTML='';
- for(let n=0;n<t.idx;n++){const st=STORY[n];if(st&&st.eff&&!st.choices&&shown(st)){G.seen[n]=1;applyEff(st.eff)}if(st&&st.choices&&shown(st)){choose(n,0,true);const c=st.choices[0];if(c.fight||(c.check&&c.ok.fight)){autoWin(n);const r=G.picks[n];if(!r.leveled)r.rest={...newRest('timing'),phase:'done',done:true,heal:0,result:'관리자 이동 · 휴식 건너뜀'}}}}
+ for(let n=0;n<t.idx;n++){const st=STORY[n];if(st&&st.mine&&shown(st)){G[mineKey(st)]={area:'right',n:MINE.digs,fights:0,fight:null,phase:'idle',t0:0,log:[],done:true,left:false,dead:false};if(st.quota){G.mat.coal=Math.max(G.mat.coal,5);G.mat.iron=Math.max(G.mat.iron,3)}else{G.pick=0;removeItem('녹슨 곡괭이')}}
+  if(st&&st.hub)G[st.key]={view:'menu',leave:true};if(st&&st.eff&&!st.choices&&shown(st)){G.seen[n]=1;applyEff(st.eff)}if(st&&st.choices&&shown(st)){choose(n,0,true);const c=st.choices[0];if(c.fight||(c.check&&c.ok.fight)){autoWin(n);const r=G.picks[n];if(!r.leveled)r.rest={...newRest('timing'),phase:'done',done:true,heal:0,result:'관리자 이동 · 휴식 건너뜀'}}}}
  if(t.kind==='result'||t.kind==='fight'||t.kind==='rest'){choose(t.idx,t.k,t.ok);if(t.kind==='rest'){G.dmg=Math.round(player().maxHp*.6);autoWin(t.idx);if(t.mg)G.picks[t.idx].rest=newRest(t.mg)}}
  const f=flow();let at=0;
  if(t.kind==='page'||t.kind==='choice')at=f.findIndex(x=>x.idx===t.idx&&(t.kind==='choice'?!!x.choices:!x.choices));
@@ -1334,13 +1530,15 @@ function openAdmin(){
  let h=`<header><h2>관리자 메뉴</h2><button class="x" id="adx">닫기</button></header>
  <div class="st">${esc(HERO.name||'이름 없음')} · Lv.${G.level} · 체력 ${player().curHp}/${player().maxHp} · 골드 ${G.gold}</div>
  <h3>테스트 도구 (지금 진행에 바로 적용)</h3><div class="row">
-  <button data-t="exp">경험치 +5</button><button data-t="lv">레벨 업</button><button data-t="gold">골드 +100</button><button data-t="heal">체력 가득</button><button data-t="hurt">체력 1로</button><button data-t="iron">철 +3</button><button data-t="repu">평판 +10</button><button data-t="repd">평판 -10</button></div>
+  <button data-t="exp">경험치 +5</button><button data-t="lv">레벨 업</button><button data-t="gold">골드 +100</button><button data-t="heal">체력 가득</button><button data-t="hurt">체력 1로</button><button data-t="iron">철 +3</button><button data-t="fastmine">채굴 1초/10초</button><button data-t="repu">평판 +10</button><button data-t="repd">평판 -10</button></div>
  <h3>미니게임 바로 해 보기 (체력을 60% 잃은 상태로)</h3><div class="row">${(()=>{const n=STORY.findIndex(x=>x.choices&&x.choices.some(c=>c.fight));return n<0?'':Object.entries(MINIGAMES).map(([k,m])=>btn(m.name,{idx:n,kind:'rest',k:STORY[n].choices.findIndex(c=>c.fight),mg:k})).join('')})()}</div>
  <h3>화면</h3><div class="row">${btn('표지',{screen:'cover'})}${btn('오프닝 영상',{screen:'intro'})}${btn('인물 설정',{screen:'create'})}</div>`;
  let ch='',open=false;
  STORY.forEach((st,idx)=>{
   if(st.chapter){if(open)h+='</div>';h+=`<h3>${esc(st.chapter)}</h3><div class="row">`;open=true;return}
-  if(typeof st==='string'||st.text!=null){h+=btn((st.when?'(분기) ':'')+pageLabel(st.text??st),{idx,kind:'page'});return}
+  if(typeof st==='string'||st.text!=null){h+=btn((st.when||st.cond?'(분기) ':'')+pageLabel(st.text??st),{idx,kind:'page'});return}
+  if(st.mine){h+=btn(st.quota?'(분기) 재채굴':'채굴',{idx,kind:'page'});return}
+  if(st.hub){h+=btn('다음 행동 (허브)',{idx,kind:'page'});return}
   if(st.stats){h+=btn('능력치 화면',{idx,kind:'page'});return}
   if(st.shop){h+=btn('상점',{idx,kind:'page'});return}
   if(st.choices){
@@ -1369,7 +1567,7 @@ function openAdmin(){
   if(k==='gold')G.gold+=100;
   if(k==='heal'){G.dmg=0;G.mpUsed=0}
   if(k==='hurt')G.dmg=player().maxHp-1;
-  if(k==='iron')applyEff({iron:3});if(k==='repu')applyEff({rep:10});if(k==='repd')applyEff({rep:-10});
+  if(k==='iron')applyEff({iron:3});if(k==='fastmine')MINE.time=MINE.time===10000?1000:10000;if(k==='repu')applyEff({rep:10});if(k==='repd')applyEff({rep:-10});
   if(cur==='prologue')page(true);openAdmin();
  });
 }
