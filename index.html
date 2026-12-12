@@ -1410,19 +1410,19 @@ document.addEventListener('keydown',e=>{
  if(e.target.matches&&e.target.matches('input,textarea'))return;
  if(e.key==='Escape'){if($('smodal').classList.contains('open'))return closeSaveModal();if($('admin').classList.contains('open'))return closeAdmin();if($('modal').classList.contains('open'))return closeModal();if(document.body.classList.contains('all'))return toggleAll()}
  if($('modal').classList.contains('open')||$('smodal').classList.contains('open')||$('admin').classList.contains('open'))return;
- if(e.key==='ArrowLeft'){e.preventDefault();return back()}
+ if(e.key==='ArrowLeft'){if(!DEV)return;e.preventDefault();return back()}
  if(cur==='prologue'&&!document.body.classList.contains('all')&&(e.key===' '||e.key==='ArrowRight')){e.preventDefault();next()}
 });
 
-$('adm').hidden=!DEV;
+const devUI=()=>{$('adm').hidden=!DEV;$('back').hidden=!DEV};devUI();   // GitHub 주소에서는 관리자·◀ 이전 둘 다 숨김
 (async()=>{   // 비밀문구 확인 (주소의 ?dev= 또는 이 브라우저에 기억된 문구)
  const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
  const u=new URL(location.href),q=u.searchParams.get('dev');
  if(q!=null){u.searchParams.delete('dev');history.replaceState(null,'',u.pathname+u.search+u.hash)}
  try{
-  if(q==='off'){localStorage.removeItem('dev_key');if(ONLINE){DEV=false;$('adm').hidden=true;closeAdmin()}return}
+  if(q==='off'){localStorage.removeItem('dev_key');if(ONLINE){DEV=false;devUI();closeAdmin()}return}
   const key=q??localStorage.getItem('dev_key');if(!key||DEV)return;
-  if(await sha(key)===DEV_HASH){localStorage.setItem('dev_key',key);DEV=true;$('adm').hidden=false;if(cur==='prologue')page(true)}
+  if(await sha(key)===DEV_HASH){localStorage.setItem('dev_key',key);DEV=true;devUI();if(cur==='prologue')page(true)}
  }catch(e){}
 })();
 const start=location.hash.slice(1);
