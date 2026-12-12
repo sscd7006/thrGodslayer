@@ -648,7 +648,11 @@ function player(){
  return p;
 }
 
-const DEV=true;            // 출시할 때 false로 바꾸면 제작 도구가 사라진다
+/* 관리자 메뉴: Claude 안에서는 늘 켜짐. GitHub 주소에서는 비밀 주소(?dev=비밀문구)로 한 번 들어간 브라우저에서만 켜짐.
+   코드에는 비밀문구 대신 그 지문(SHA-256)만 들어 있다. 끌 때는 ?dev=off */
+const DEV_HASH='43f4643dff92a77acf6108b600f7a209fa860021c02239d9005bfd2d8e3d65af';
+const ONLINE=/github\.io$/.test(location.hostname);
+let DEV=!ONLINE;
 const ORDER=['cover','intro','create','prologue'];   // 화면 순서: 새 화면을 만들면 여기에 추가 (BGM_ON에도 추가)
 const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1399,7 +1403,7 @@ $('mpanel').querySelector('.mpx').onclick=e=>{e.stopPropagation();closeMenu()};
 /* 화면 아무 곳이나 누르면 글이 한 번에 다 나옴. 다음 장면은 NEXT 버튼으로만 */
 $('prologue').addEventListener('click',e=>{if(document.body.classList.contains('all')||e.target.closest('button'))return;if(finish)finish()});
 $('back').onclick=back;
-$('adm').onclick=openAdmin;
+$('adm').onclick=()=>{if(DEV)openAdmin()};
 $('mclose').onclick=closeModal;
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{
@@ -1410,7 +1414,17 @@ document.addEventListener('keydown',e=>{
  if(cur==='prologue'&&!document.body.classList.contains('all')&&(e.key===' '||e.key==='ArrowRight')){e.preventDefault();next()}
 });
 
-if(!DEV)$('dev').remove();
+$('adm').hidden=!DEV;
+(async()=>{   // 비밀문구 확인 (주소의 ?dev= 또는 이 브라우저에 기억된 문구)
+ const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const u=new URL(location.href),q=u.searchParams.get('dev');
+ if(q!=null){u.searchParams.delete('dev');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+ try{
+  if(q==='off'){localStorage.removeItem('dev_key');if(ONLINE){DEV=false;$('adm').hidden=true;closeAdmin()}return}
+  const key=q??localStorage.getItem('dev_key');if(!key||DEV)return;
+  if(await sha(key)===DEV_HASH){localStorage.setItem('dev_key',key);DEV=true;$('adm').hidden=false;if(cur==='prologue')page(true)}
+ }catch(e){}
+})();
 const start=location.hash.slice(1);
 pageRaw(true);
 show(ORDER.includes(start)?start:'cover');
