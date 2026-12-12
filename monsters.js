@@ -28,6 +28,16 @@ const ENEMIES={
  warrior:{name:'흉터투성이 전사',lv:5,img:'portraits/warrior.jpg',def:5,eva:10,spd:16,hit:'의 양손검에 맞아',spar:true,
   scale:p=>{const d=ENEMIES.dog.scale(p);return{hp:Math.round(d.hp*1.5),atk:Math.round(d.atk*1.5)}}},
 
+ /* ── 장면 8 · 성황국 국경 ── */
+ /* 밀수꾼 두목: 체력은 들개의 1.2배, 공격력 1.1배. 신발을 반드시 떨군다 (마차를 빼앗든 결투로 제압하든) */
+ smuggler:{name:'밀수꾼 두목',lv:6,portrait:'smuggler',def:5,eva:12,spd:17,hit:'의 단검에 찔려',
+  reward:{exp:20,gold:[40,60],drops:[{item:'밀수꾼의 신발',chance:100}]},
+  scale:p=>{const d=ENEMIES.dog.scale(p);return{hp:Math.round(d.hp*1.2),atk:Math.round(d.atk*1.1)}}},
+ /* 성황국 경비병: 두 마리가 차례로. 한 명은 들개의 0.9배 */
+ guard:{name:'성황국 경비병',lv:6,portrait:'guard',count:2,def:6,eva:8,spd:15,hit:'의 장검에 베여',
+  reward:{exp:24,gold:[30,50],drops:[{item:'빨간 물약',chance:30}]},
+  scale:p=>{const d=ENEMIES.dog.scale(p);return{hp:Math.round(d.hp*0.9),atk:Math.round(d.atk*0.9)}}},
+
  /* ── 탄광 몬스터 ── 들개 공식을 최대 체력 기준으로 쓰되 MINE.hpK·atkK(balance.js)로 줄인다 */
  /* 궤도 쥐: 들개의 1.3배 · 두 마리 */
  rat:{name:'궤도 쥐',lv:4,img:'portraits/rat.jpg',count:2,def:4,eva:10,spd:17,hit:'에게 물려',passive:['bleed'],
@@ -62,5 +72,7 @@ const MONSTER_SVG={
  warrior:'<svg viewBox="0 0 60 70"><path d="M30 8c8 0 12 6 12 13 0 5-2 8-4 10l10 5c5 3 8 9 8 17v13H4V53c0-8 3-14 8-17l10-5c-2-2-4-5-4-10 0-7 4-13 12-13z" fill="#3a2a22"/><path d="M24 18l4 6M33 16l-2 7" stroke="#c0392b" stroke-width="1.4" opacity=".8"/><path d="M52 4l3 2-8 40h-3z" fill="#9a9488"/><path d="M42 46h12v3H42z" fill="#6b4a2a"/></svg>',
  goblin:'<svg viewBox="0 0 60 70"><path d="M30 14c8 0 13 5 13 12l12-6-6 12c-1 4-4 7-8 8l8 6c4 3 5 8 5 14v10H6V60c0-6 1-11 5-14l8-6c-4-1-7-4-8-8L5 20l12 6c0-7 5-12 13-12z" fill="#2f3a22"/><circle cx="25" cy="28" r="2" fill="#e8c840"/><circle cx="35" cy="28" r="2" fill="#e8c840"/><path d="M24 35l3 2 3-2 3 2 3-2" stroke="#ece4d4" stroke-width="1.4" fill="none"/><path d="M50 40l7-12 2 1-6 13z" fill="#7a6a56"/></svg>',
  fairy:'<svg viewBox="0 0 60 70"><g fill="rgb(140 180 150 / .55)" stroke="#3d5a48" stroke-width="1"><path d="M30 34C18 14 4 16 8 30c3 9 14 10 22 6z"/><path d="M30 34C42 14 56 16 52 30c-3 9-14 10-22 6z"/><path d="M30 38c-8 4-16 14-10 20 5 4 9-6 10-14zM30 38c8 4 16 14 10 20-5 4-9-6-10-14z"/></g><circle cx="30" cy="26" r="5" fill="#2e2a24"/><path d="M27 32h6l2 18h-10z" fill="#2e2a24"/><circle cx="28.3" cy="25.5" r=".9" fill="#e74c3c"/><circle cx="31.7" cy="25.5" r=".9" fill="#e74c3c"/></svg>',
+ smuggler:'<svg viewBox="0 0 60 70"><path d="M30 10c8 0 12 6 12 13 0 5-2 8-4 10l10 5c5 3 8 9 8 17v13H4V55c0-8 3-14 8-17l10-5c-2-2-4-5-4-10 0-7 4-13 12-13z" fill="#2e2620"/><path d="M15 14c4-7 26-7 30 0l3 4H12z" fill="#4a3424"/><path d="M24 22l3 5M35 20l-3 6" stroke="#c0392b" stroke-width="1.3" opacity=".8"/><path d="M47 40l9-12 2 2-8 12z" fill="#b8b0a2"/></svg>',
+ guard:'<svg viewBox="0 0 60 70"><path d="M30 10c8 0 12 6 12 13 0 5-2 8-4 10l10 5c5 3 8 9 8 17v13H4V55c0-8 3-14 8-17l10-5c-2-2-4-5-4-10 0-7 4-13 12-13z" fill="#3a2e22"/><path d="M17 20c0-9 6-13 13-13s13 4 13 13z" fill="#8a8a8a" stroke="#2a2420"/><path d="M28 40h4v20h-4zM22 46h16v4H22z" fill="#d9a514"/><path d="M52 6l2 2-6 40h-3z" fill="#b8b0a2"/></svg>',
  dog:'<svg viewBox="0 0 70 60"><path d="M8 34c2-8 10-12 18-12h14l6-8 4 2-1 7 6 3c5 2 9 6 9 10l-6 2-8-1-3 4v13h-5l-1-10-14 1-2 9h-5l1-11c-6-1-11-4-13-9z" fill="#2e2620"/><path d="M53 27l5 2" stroke="#c0392b" stroke-width="2"/><circle cx="51" cy="25" r="1.6" fill="#e74c3c"/><path d="M60 34l3 2-2 1" fill="#ece4d4"/><path d="M8 34c-4-2-6-6-5-10 2 3 4 5 7 6" fill="#2e2620"/></svg>',
 };

@@ -41,5 +41,4 @@ THE GODSLAYER: 어둡고 잔혹한 중세 판타지 텍스트 RPG. 빌드·린�
 ## 에셋과 라이선스
 
 - 경로: `portraits/`(주인공 `p1~p5`, 적 초상화), `illust/`(장면 삽화), `sfx/`(Kenney CC0), `audio/bgm.mp3`, `fonts/`(LevelUp, OFL).
-- 배경음악(Elyvilon, "The Lady of Greene Sleeves")은 사용 허락 확인이 필요한 상태다(README 참고). 공개 배포 전에 확인할 것.
 - 새 장면 삽화는 `illust/`에 넣고 `ILLUST`에 등록한다. 등록하지 않은 이름은 "삽화 자리" 자리표시자로 나온다.

@@ -10,7 +10,7 @@ const BALANCE={
 /* 성장: 레벨, 경험치, 골드, 레벨업 포인트 */
 const START_GOLD=500, EXP_BASE=10, EXP_GROW=1.5, POINTS_PER_LEVEL=3;
 /* 소지품 */
-const BAG_SIZE=10;
+const BAG_SIZE=50;   // 소지품 칸 수 (예전 저장은 불러올 때 이만큼 늘어난다)
 const STACK_MAX=20;   // 소모품(use가 있는 아이템)은 한 칸에 이만큼까지 겹쳐 담긴다
 /* 강화: 무기(오른손)는 물리 공격력, 방어구(머리·가슴·발)는 물리 방어력. 철과 골드가 단계마다 늘어난다 */
 const FORGE={weapon:{add:4,iron:3},armor:{add:2,iron:2},gold:20};
